@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: "2026-01-03T17:43:16Z"
+  labels:
+    app: kubernetes-bootcamp
+  name: kubernetes-bootcamp
+  namespace: default
+  resourceVersion: "697925"
+  uid: d122d680-4a39-4b20-a95c-73255d5eaaac
+spec:
+  allocateLoadBalancerNodePorts: true
+  clusterIP: 10.107.125.176
+  clusterIPs:
+  - 10.107.125.176
+  externalTrafficPolicy: Cluster
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - nodePort: 32530
+    port: 8080
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app: kubernetes-bootcamp
+  sessionAffinity: None
+  type: LoadBalancer
+status:
+  loadBalancer: {}
